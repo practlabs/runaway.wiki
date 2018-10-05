@@ -1,5 +1,11 @@
 Totorial is taken from https://www.callicoder.com/spring-boot-jpa-hibernate-postgresql-restful-crud-api-example/
 
+- Project starts like this:
+    - [Project Setup](#projectSetup)
+    - [configureApplicationProperties](#configureApplicationProperties)
+    - [createRole](#createRole)
+    - [createDatabase](#createDatabase)
+
 # Steps to install postgres in local.
 1. brew install postgresql@9.6
 All available version can be see using command "brew search postgres"
@@ -52,6 +58,8 @@ b. set search_path='r4e_schema';
 
 c. select * from node;
 
+<a name="projectSetup">
+
 # Project setup
 1. Go to http://start.spring.io
 1. Group: com.example
@@ -59,6 +67,8 @@ c. select * from node;
 1. Generate Project
 1. Unzip project
 1. Clean the project using ```./gradlew cleanEclipse eclipse```
+
+<a name="configureApplicationProperties">
 
 **Configure application.properties**
 ```
@@ -74,10 +84,14 @@ spring.jpa.properties.hibernate.dialect = org.hibernate.dialect.PostgreSQLDialec
 spring.jpa.hibernate.ddl-auto = update
 ```
 
+<a name="createRole">
+
 **Create role 'dilipyadav'** 
 1. ```postgres psql```
 1. ```postgres=# CREATE ROLE dilipyadav WITH LOGIN SUPERUSER CREATEDB INHERIT CREATEROLE NOREPLICATION;```
 Reference:- http://www.postgresqltutorial.com/postgresql-roles/
+
+<a name="createDatabase">
 
 **Create Database "postgres_demo"**
 1. ```postgres=# CREATE DATABASE postgres_demo WITH OWNER = dilipyadav TABLESPACE = pg_default CONNECTION LIMIT = -1;```
