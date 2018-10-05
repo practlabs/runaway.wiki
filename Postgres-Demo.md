@@ -1,0 +1,53 @@
+Totorial is taken from https://www.callicoder.com/spring-boot-jpa-hibernate-postgresql-restful-crud-api-example/
+
+# Steps to install postgres in local.
+1. brew install postgresql@9.6
+All available version can be see using command "brew search postgres"
+
+2. Add ":/usr/local/Cellar/postgresql@9.6/9.6.6/bin" to .bash_profile
+a. cd
+b. vi .bash_profile
+c. Put ":/usr/local/Cellar/postgresql@9.6/9.6.6/bin" and save.
+
+2. Start postgres
+pg_ctl -D /usr/local/var/postgresql@9.6 start
+
+3. Check if postgres is running
+"ps -ef | grep postgres"
+
+4. Create USER, DATABASE, SCHEMA in postgress and GRANT SCHEMA using following queries:
+```
+CREATE USER root WITH
+  LOGIN
+  SUPERUSER
+  INHERIT
+  CREATEDB
+  CREATEROLE
+  NOREPLICATION;
+```
+
+```
+CREATE DATABASE r4e_conquer
+    WITH 
+    OWNER = root
+    TABLESPACE = pg_default
+    CONNECTION LIMIT = -1;
+
+CREATE SCHEMA r4e_schema
+    AUTHORIZATION root;
+```
+
+```
+GRANT ALL ON SCHEMA r4e_schema TO root;
+```
+
+5. Put "127.0.0.127 postgres" at "/etc/hosts"
+
+```sudo vim /etc/hosts```
+
+# Login to conquer(MERU - use you own)
+a. psql r4e_conquer
+
+b. set search_path='r4e_schema';
+
+c. select * from node;
