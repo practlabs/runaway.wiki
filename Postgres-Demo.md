@@ -52,11 +52,24 @@ b. set search_path='r4e_schema';
 
 c. select * from node;
 
-# Project seup
+# Project setup
 1. Go to http://start.spring.io
-1. Group : com.example
+1. Group: com.example
 1. Artifact: postgres-demo
 1. Generate Project
 1. Unzip project
-2. Clean project using ```./gradlew cleanEclipse eclipse```
+1. Clean the project using ```./gradlew cleanEclipse eclipse```
 
+**Configure application.properties**
+```
+## Spring DATASOURCE (DataSourceAutoConfiguration & DataSourceProperties)
+spring.datasource.url=jdbc:postgresql://localhost:5432/postgres_demo
+spring.datasource.username= dilipyadav
+spring.datasource.password=
+
+# The SQL dialect makes Hibernate generate better SQL for the chosen database
+spring.jpa.properties.hibernate.dialect = org.hibernate.dialect.PostgreSQLDialect
+
+# Hibernate ddl auto (create, create-drop, validate, update)
+spring.jpa.hibernate.ddl-auto = update
+```
