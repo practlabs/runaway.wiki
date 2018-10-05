@@ -81,3 +81,4 @@ Reference:- http://www.postgresqltutorial.com/postgresql-roles/
 
 **Create Database "postgres_demo"**
 1. ```postgres=# CREATE DATABASE postgres_demo WITH OWNER = dilipyadav TABLESPACE = pg_default CONNECTION LIMIT = -1;```
+Reference: http://www.postgresqltutorial.com/postgresql-create-database/
