@@ -51,3 +51,12 @@ a. psql r4e_conquer
 b. set search_path='r4e_schema';
 
 c. select * from node;
+
+# Project seup
+1. Go to http://start.spring.io
+1. Group : com.example
+1. Artifact: postgres-demo
+1. Generate Project
+1. Unzip project
+2. Clean project using ```./gradlew cleanEclipse eclipse```
+
