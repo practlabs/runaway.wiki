@@ -73,3 +73,11 @@ spring.jpa.properties.hibernate.dialect = org.hibernate.dialect.PostgreSQLDialec
 # Hibernate ddl auto (create, create-drop, validate, update)
 spring.jpa.hibernate.ddl-auto = update
 ```
+
+**Create role 'dilipyadav'** 
+1. ```postgres psql```
+1. ```postgres=# CREATE ROLE dilipyadav WITH LOGIN SUPERUSER CREATEDB INHERIT CREATEROLE NOREPLICATION;```
+Reference:- http://www.postgresqltutorial.com/postgresql-roles/
+
+**Create Database "postgres_demo"**
+1. ```postgres=# CREATE DATABASE postgres_demo WITH OWNER = dilipyadav TABLESPACE = pg_default CONNECTION LIMIT = -1;```
